@@ -3,42 +3,61 @@ package day1
 import (
 	"aoc_25/utils"
 	"fmt"
+	"strconv"
 	"strings"
 )
 
-func Solve() (string, string) {
+func Solve() (int, string) {
 	data := utils.ReadFile("day1", true)
 
-	// fmt.Println(data)
-	pt1(data)
+	pt1_result := pt1(data)
+	fmt.Println()
+	fmt.Println(pt1_result)
 
-	return "", ""
+	return pt1_result, ""
 }
 
-func getDirections(positions string) []string {
-	// loop directions L, R
-	var direction []string
-	for value := range strings.SplitSeq(strings.Trim(positions, "\n"), "\n") {
-		direction = append(direction, string(value[0]))
+func convertInt(str string) int {
+	num, err := strconv.Atoi(str)
+	if err != nil {
+		fmt.Println("Error:", err)
 	}
-
-	return direction
+	return num
 }
 
-func pt1(positions string) {
-	// start := 50
-	directions := getDirections(positions)
+func left(curr_value int, amount int) int {
+	result := (curr_value - amount) + 100
+	return max(result, -result) % 100
+}
 
-	for _, dir := range directions {
-		switch dir {
+func right(curr_value int, amount int) int {
+	result := (curr_value + amount)
+	return max(result, -result) % 100
+}
+
+func pt1(positions string) int {
+	updated_val := 50
+	var count int
+
+	for value := range strings.SplitSeq(strings.Trim(positions, "\n"), "\n") {
+		amount := convertInt(value[1:])
+		switch dir := value[:1]; dir {
 		case "L":
-			fmt.Println("Going Left")
+			updated_val = left(updated_val, amount)
+			fmt.Println(updated_val)
 		case "R":
-			fmt.Println("Going Right")
+			updated_val = right(updated_val, amount)
+			fmt.Println(updated_val)
 		default:
 			fmt.Println("Not Going")
 		}
+
+		if updated_val == 0 {
+			count += 1
+		}
 	}
+
+	return count
 }
 
 func pt2() {}
